@@ -107,7 +107,7 @@ mapa-impostos/
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/<seu-usuario>/mapa-impostos.git
+git clone https://github.com/dalhkedu/mapa-impostos.git
 cd mapa-impostos
 
 # 2. Instale as dependências
@@ -210,7 +210,7 @@ O diretório [`docs/`](docs/) contém um **site estático de documentação** (H
 4. Em **Branch**, escolha `main` (ou `master`) e a pasta **`/docs`**. Clique em **Save**.
 5. Aguarde o deploy (~1 min) e acesse:
    ```text
-   https://<seu-usuario>.github.io/mapa-impostos/
+   https://dalhkedu.github.io/mapa-impostos/
    ```
 
 > ℹ️ Alternativa: use a action oficial `actions/deploy-pages` apontando para `docs/`. Para publicar **o app React** (não a doc) no Pages, seria necessário configurar `base: '/mapa-impostos/'` no [`vite.config.ts`](vite.config.ts) e publicar `dist/` — o site em `docs/` não exige isso.
