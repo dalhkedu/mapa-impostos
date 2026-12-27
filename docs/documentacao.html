@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Documentação do Brasil Transparente — O Mapa dos Impostos: instalação, arquitetura, uso e publicação do portal educacional sobre o sistema tributário brasileiro 2026 (EC 132/2023).">
+  <title>Documentação — Brasil Transparente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇧🇷</text></svg>">
+</head>
+<body>
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar" id="sidebar" aria-label="Navegação da documentação">
+    <div class="sidebar-brand">
+      <span class="brand-flag">🇧🇷</span>
+      <div>
+        <strong>Brasil Transparente</strong>
+        <small>O Mapa dos Impostos</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <a href="index.html" class="nav-link">🧭 Catálogo Interativo</a>
+      <a href="#visao-geral" class="nav-link">📌 Visão Geral</a>
+      <a href="#funcionalidades" class="nav-link">✨ Funcionalidades</a>
+      <a href="#arquitetura" class="nav-link">🏛️ Arquitetura</a>
+      <a href="#stack" class="nav-link">🛠️ Stack & Dependências</a>
+      <a href="#pre-requisitos" class="nav-link">✅ Pré-requisitos</a>
+      <a href="#instalacao" class="nav-link">🚀 Instalação</a>
+      <a href="#configuracao" class="nav-link">🔐 Configuração</a>
+      <a href="#uso" class="nav-link">📖 Uso Prático</a>
+      <a href="#github-pages" class="nav-link">🌐 GitHub Pages</a>
+      <a href="#contribuicao" class="nav-link">🤝 Contribuição</a>
+      <a href="#troubleshooting" class="nav-link">🧯 Troubleshooting</a>
+      <a href="#licenca" class="nav-link">📄 Licença & Créditos</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema claro/escuro">
+        <span class="theme-icon">🌙</span> <span class="theme-label">Dark mode</span>
+      </button>
+      <a class="repo-link" href="https://github.com/dalhkedu/mapa-impostos" target="_blank" rel="noopener">
+        ⭐ Ver repositório no GitHub
+      </a>
+    </div>
+  </aside>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- ===== Conteúdo ===== -->
+  <div class="content">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <span class="topbar-title">Documentação</span>
+      <button id="theme-toggle-top" class="theme-toggle compact" aria-label="Alternar tema">🌙</button>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" id="topo">
+        <h1>Brasil Transparente<br><span class="grad">O Mapa dos Impostos</span></h1>
+        <p class="hero-sub">Portal educacional interativo sobre o sistema tributário brasileiro no horizonte de 2026 — transparência sobre arrecadação, Reforma Tributária (EC 132/2023) e destino dos seus impostos.</p>
+        <div class="badges">
+          <span class="badge b-react">React 19.2</span>
+          <span class="badge b-vite">Vite 6</span>
+          <span class="badge b-ts">TypeScript 5.8</span>
+          <span class="badge b-gemini">Gemini GenAI</span>
+          <span class="badge b-mit">License MIT</span>
+          <span class="badge b-pr">PRs Welcome</span>
+        </div>
+      </section>
+
+      <!-- Visão Geral -->
+      <section class="doc-section" id="visao-geral">
+        <h2>📌 Visão Geral</h2>
+        <p>A cidadania fiscal no Brasil esbarra na complexidade: são dezenas de tributos federais, estaduais e municipais, com nomes técnicos e destinos pouco transparentes. O <strong>Brasil Transparente</strong> traduz esse sistema em uma experiência visual e didática — um mapa navegável dos impostos, com simuladores, comparativos internacionais, linha do tempo da reforma e um assistente de IA especializado.</p>
+        <div class="callout warn">
+          <strong>⚠️ Aviso:</strong> os valores e contadores exibidos são <em>ilustrativos/educativos</em>, calculados a partir de estimativas públicas de arrecadação. Este portal não é uma ferramenta oficial do governo.
+        </div>
+        <div class="cards">
+          <div class="card"><span class="card-num">17</span><span class="card-label">tributos catalogados</span></div>
+          <div class="card"><span class="card-num">3</span><span class="card-label">esferas federativas</span></div>
+          <div class="card"><span class="card-num">4</span><span class="card-label">categorias de análise</span></div>
+          <div class="card"><span class="card-num">18</span><span class="card-label">componentes de UI</span></div>
+        </div>
+      </section>
+
+      <!-- Funcionalidades -->
+      <section class="doc-section" id="funcionalidades">
+        <h2>✨ Funcionalidades</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Módulo</th><th>Componente</th><th>Descrição</th></tr></thead>
+            <tbody>
+              <tr><td>🧭 Mapa de Impostos 2026</td><td><code>TaxExplorer</code> + <code>SphereTabs</code></td><td>Catálogo com <strong>17 tributos</strong> (IRPF, CBS, IBS, IPVA, IPTU…) filtráveis por esfera e categoria, com modal de detalhes, histórico, fato gerador e destino.</td></tr>
+              <tr><td>⚡ Impostômetro</td><td><code>Impostometro</code></td><td>Contador de arrecadação nacional em tempo real (~R$ 101 mil/segundo simulados).</td></tr>
+              <tr><td>🔄 IVA Dual</td><td><code>ReformSection</code></td><td>Explicação da reforma: CBS (federal), IBS (estadual/municipal) e Imposto Seletivo, com status de cada tributo.</td></tr>
+              <tr><td>🧾 Simulador de Preço</td><td><code>Simulator</code></td><td>Decompõe o preço final em tributos e custo real — "O que compõe o preço?".</td></tr>
+              <tr><td>📊 Gráficos Setoriais</td><td><code>Charts</code></td><td>Visualizações com Recharts — "Onde o Leão morde mais?" por setor.</td></tr>
+              <tr><td>🌍 Comparativo OCDE</td><td><code>InternationalComparison</code></td><td>Carga tributária do Brasil vs. outros países (% do PIB).</td></tr>
+              <tr><td>🤖 Assistente Fiscal IA</td><td><code>AISearch</code> + <code>geminiService</code></td><td>Chat com Google Gemini restrito a temas tributários, com guardrails de neutralidade.</td></tr>
+              <tr><td>📚 Dicionário do Cidadão</td><td><code>Glossary</code></td><td>Glossário de termos fiscais (alíquota, base de cálculo, fato gerador…).</td></tr>
+              <tr><td>🏗️ Jornada do Preço</td><td><code>SupplyChainVisual</code></td><td>Encadeamento tributário ao longo da cadeia de produção.</td></tr>
+              <tr><td>💸 Para onde vai?</td><td><code>SocialInvestment</code></td><td>Aplicação da arrecadação em saúde, educação, segurança etc.</td></tr>
+              <tr><td>⚖️ Pirâmide da Injustiça</td><td><code>IncomeImpactComparison</code></td><td>Impacto relativo da carga tributária por faixa de renda.</td></tr>
+              <tr><td>🏛️ Setores Estratégicos</td><td><code>PrivatizationGuide</code></td><td>Debate educativo sobre controle estatal vs. privado.</td></tr>
+              <tr><td>💡 Dica do Dia</td><td><code>DailyTip</code></td><td>Curiosidade fiscal rotativa.</td></tr>
+              <tr><td>📢 Monetização</td><td><code>AdUnit</code></td><td>Placeholders publicitários (leaderboard, rectangle, in-feed) para sustentabilidade.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Deep-linking:</strong> a rota <code>?tax=<id></code> (ex.: <code>/?tax=ibs</code>) abre automaticamente o modal do tributo e rola até a seção <code>#transparencia</code>.</p>
+      </section>
+
+      <!-- Arquitetura -->
+      <section class="doc-section" id="arquitetura">
+        <h2>🏛️ Arquitetura</h2>
+        <p>SPA <strong>client-side</strong> em React 19, sem backend próprio: os dados tributários são estáticos (<code>data/taxData.ts</code>) e a IA conversa diretamente com a API do Gemini via SDK <code>@google/genai</code>.</p>
+        <pre data-lang="text"><code>mapa-impostos/
+├── App.tsx                  # Composição da página, filtros, modal e deep-link ?tax=
+├── index.tsx                # Bootstrap React (createRoot + StrictMode)
+├── types.ts                 # Domínio: Sphere / Category / ReformStatus / Tax
+├── data/
+│   └── taxData.ts           # TAX_DATA (17 tributos) + GLOSSARY_DATA
+├── services/
+│   └── geminiService.ts     # askTaxAssistant() — Gemini com guardrails
+├── components/              # 18 componentes de UI
+├── docs/                    # 🌐 Site estático (GitHub Pages)
+│   ├── index.html           # Catálogo interativo (grid + filtros + modal)
+│   ├── catalog.css / catalog.js / taxes.js
+│   ├── documentacao.html    # Esta página de documentação
+│   ├── styles.css / script.js
+├── index.html               # Shell Vite (Tailwind CDN + Font Awesome)
+├── vite.config.ts           # Porta 3000, alias @, injeção de GEMINI_API_KEY
+└── package.json             # Scripts e dependências</code></pre>
+        <p><strong>Fluxo de dados:</strong> <code>TAX_DATA</code> → filtros em <code>App.tsx</code> (<code>useMemo</code> por esfera/categoria) → <code>TaxExplorer</code> → seleção → <code>TaxDetailModal</code>. A IA é invocada por <code>askTaxAssistant(question)</code> a partir de <code>AISearch</code>.</p>
+      </section>
+
+      <!-- Stack -->
+      <section class="doc-section" id="stack">
+        <h2>🛠️ Stack & Dependências</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Camada</th><th>Tecnologia</th><th>Versão</th><th>Papel</th></tr></thead>
+            <tbody>
+              <tr><td>UI Library</td><td>React + React DOM</td><td><code>^19.2.3</code></td><td>Componentização e renderização</td></tr>
+              <tr><td>Build/Dev</td><td>Vite</td><td><code>^6.2.0</code></td><td>Dev server (porta 3000) e bundling</td></tr>
+              <tr><td>Linguagem</td><td>TypeScript</td><td><code>~5.8.2</code></td><td>Tipagem estática (target ES2022)</td></tr>
+              <tr><td>Gráficos</td><td>Recharts</td><td><code>^3.6.0</code></td><td>Charts setoriais e comparativos</td></tr>
+              <tr><td>IA</td><td>@google/genai</td><td><code>^1.35.0</code></td><td>Assistente fiscal (<code>gemini-3-flash-preview</code>)</td></tr>
+              <tr><td>Estilo</td><td>Tailwind CSS</td><td>CDN 3.x</td><td>Utilitários de estilo</td></tr>
+              <tr><td>Ícones</td><td>Font Awesome</td><td>CDN 6.4.0</td><td>Ícones dos tributos</td></tr>
+              <tr><td>Tipos Node</td><td>@types/node</td><td><code>^22.14.0</code></td><td>Tipos de ambiente (dev)</td></tr>
+              <tr><td>Plugin React</td><td>@vitejs/plugin-react</td><td><code>^5.0.0</code></td><td>Fast Refresh / Babel (dev)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout info">
+          💡 O <code>index.html</code> usa <strong>import maps + esm.sh</strong> e Tailwind via CDN (padrão dos apps do Google AI Studio). Em produção, recomenda-se migrar Tailwind para PostCSS e instalar tudo via npm.
+        </div>
+      </section>
+
+      <!-- Pré-requisitos -->
+      <section class="doc-section" id="pre-requisitos">
+        <h2>✅ Pré-requisitos</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Ferramenta</th><th>Versão mínima</th><th>Verificar com</th></tr></thead>
+            <tbody>
+              <tr><td>Node.js</td><td><strong>18.20+</strong> (recomendado 20/22 LTS)</td><td><code>node -v</code></td></tr>
+              <tr><td>npm</td><td>9+ (acompanha o Node)</td><td><code>npm -v</code></td></tr>
+              <tr><td>Chave da API Gemini</td><td>—</td><td><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a></td></tr>
+              <tr><td>Navegador moderno</td><td>Chrome/Edge/Firefox/Safari atuais</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Instalação -->
+      <section class="doc-section" id="instalacao">
+        <h2>🚀 Instalação e Execução</h2>
+        <pre data-lang="bash"><code># 1. Clone o repositório
+git clone https://github.com/dalhkedu/mapa-impostos.git
+cd mapa-impostos
+
+# 2. Instale as dependências
+npm install
+
+# 3. Configure a chave da API Gemini (.env.local na raiz)
+echo "GEMINI_API_KEY=cole_sua_chave_aqui" > .env.local
+
+# 4. Servidor de desenvolvimento (porta 3000)
+npm run dev
+# → http://localhost:3000
+
+# 5. Build de produção (gera dist/)
+npm run build
+
+# 6. Pré-visualize o build
+npm run preview</code></pre>
+        <p>O Vite injeta a chave em <code>process.env.API_KEY</code> e <code>process.env.GEMINI_API_KEY</code> no bundle via <code>vite.config.ts</code>.</p>
+      </section>
+
+      <!-- Configuração -->
+      <section class="doc-section" id="configuracao">
+        <h2>🔐 Variáveis de Ambiente</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Variável</th><th>Arquivo</th><th>Obrigatória</th><th>Descrição</th></tr></thead>
+            <tbody>
+              <tr><td><code>GEMINI_API_KEY</code></td><td><code>.env.local</code></td><td>Sim (para a IA)</td><td>Chave da API do Google Gemini. Sem ela, o app carrega, mas o assistente retorna mensagem de erro.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre data-lang="dotenv"><code># .env.local (NUNCA commitado — ver .gitignore: "*.local")
+GEMINI_API_KEY=SuaChAvE-Aqui</code></pre>
+        <div class="callout warn">
+          <strong>⚠️ Segurança:</strong> por ser uma SPA, a chave vai <em>embaralhada no bundle do cliente</em> (<code>define</code> do Vite). Aceitável para desenvolvimento; em produção, faça proxy das chamadas do Gemini por um backend com restrição de quota.
+        </div>
+      </section>
+
+      <!-- Uso -->
+      <section class="doc-section" id="uso">
+        <h2>📖 Uso Prático</h2>
+
+        <h3>Perguntar ao assistente fiscal (programaticamente)</h3>
+        <pre data-lang="ts"><code>// services/geminiService.ts
+import { askTaxAssistant } from './services/geminiService';
+
+const answer = await askTaxAssistant('O que muda para o ICMS com a reforma?');
+console.log(answer);
+// → Resposta didática sobre a transição ICMS → IBS, máx. 3 parágrafos,
+//   restrita a temas tributários (guardrails no systemInstruction).</code></pre>
+
+        <h3>Adicionar um novo tributo ao mapa</h3>
+        <pre data-lang="ts"><code>// data/taxData.ts — basta acrescentar um objeto à array TAX_DATA
+{
+  id: 'iof',
+  name: 'Imposto sobre Operações Financeiras',
+  acronym: 'IOF',
+  sphere: Sphere.FEDERAL,
+  category: Category.CONSUMO,
+  history: 'Criado em 1966; alíquotas flexíveis por decreto.',
+  creator: 'Governo Federal',
+  event: 'Operações de crédito, câmbio e seguros.',
+  destination: ['Ajuste fiscal', 'Política monetária'],
+  reformStatus: ReformStatus.PERMANECE,
+  icon: 'fa-credit-card',
+  description: 'Imposto regulatório sobre operações financeiras.',
+  curiosity: 'É usado como termômetro da política econômica.'
+}</code></pre>
+
+        <h3>Deep-link para um tributo específico</h3>
+        <pre data-lang="text"><code>https://<seu-site>/?tax=ibs</code></pre>
+        <p>Abre o modal de detalhes do IBS automaticamente.</p>
+      </section>
+
+      <!-- GitHub Pages -->
+      <section class="doc-section" id="github-pages">
+        <h2>🌐 Publicar no GitHub Pages</h2>
+        <p>O site em <code>docs/</code> (HTML + CSS + JS puros, sem build) tem duas páginas: <strong><code>index.html</code></strong> — o catálogo interativo de tributos — e <strong><code>documentacao.html</code></strong> — esta documentação. O <code>README.md</code> da raiz fica apenas no GitHub. Para publicá-lo:</p>
+        <ol class="steps">
+          <li>Faça push do repositório para o GitHub:
+            <pre data-lang="bash"><code>git add .
+git commit -m "docs: add README and static documentation site"
+git push origin main</code></pre>
+          </li>
+          <li>No GitHub, acesse <strong>Settings → Pages</strong>.</li>
+          <li>Em <strong>Build and deployment → Source</strong>, selecione <strong>Deploy from a branch</strong>.</li>
+          <li>Em <strong>Branch</strong>, escolha <code>main</code> e a pasta <code>/docs</code>. Clique em <strong>Save</strong>.</li>
+          <li>Aguarde o deploy (~1 min) e acesse:
+            <pre data-lang="text"><code>https://dalhkedu.github.io/mapa-impostos/</code></pre>
+          </li>
+        </ol>
+        <div class="callout info">
+          ℹ️ Alternativa: use a action oficial <code>actions/deploy-pages</code> apontando para <code>docs/</code>. Para publicar o <strong>app React</strong> no Pages, configure <code>base: '/mapa-impostos/'</code> no <code>vite.config.ts</code> e publique <code>dist/</code> — este site de docs não exige isso.
+        </div>
+        <p>Para testar localmente: <code>npx serve docs</code> ou abra <code>docs/index.html</code> direto no navegador.</p>
+      </section>
+
+      <!-- Contribuição -->
+      <section class="doc-section" id="contribuicao">
+        <h2>🤝 Contribuição</h2>
+        <p>Contribuições são bem-vindas! Siga o fluxo:</p>
+        <ol class="steps">
+          <li><strong>Fork</strong> o projeto e crie uma branch a partir de <code>main</code>:
+            <pre data-lang="bash"><code>git checkout -b feat/novo-tributo-iof</code></pre>
+          </li>
+          <li><strong>Padrão de commits</strong> — Conventional Commits:
+            <p><code>feat:</code> nova funcionalidade · <code>fix:</code> correção · <code>docs:</code> documentação · <code>refactor:</code> · <code>style:</code> · <code>test:</code> · <code>chore:</code></p>
+          </li>
+          <li><strong>Diretrizes de código:</strong>
+            <ul>
+              <li>TypeScript estrito nos tipos de domínio (<code>types.ts</code>); prefira <code>enum</code>/<code>interface</code> existentes.</li>
+              <li>Novos tributos devem entrar em <code>TAX_DATA</code> com <code>id</code> único kebab-case e ícone Font Awesome válido.</li>
+              <li>Mantenha o tom <strong>educacional e neutro</strong> — espelhe os guardrails do <code>geminiService.ts</code>.</li>
+              <li>Citações de legislação (EC 132/2023, LC 214/2025) devem vir de fonte oficial.</li>
+            </ul>
+          </li>
+          <li>Rode <code>npm run build</code> para garantir que não há erros de tipo/bundle.</li>
+          <li>Abra um <strong>Pull Request</strong> descrevendo motivação e impacto; anexe screenshots para mudanças de UI.</li>
+        </ol>
+      </section>
+
+      <!-- Troubleshooting -->
+      <section class="doc-section" id="troubleshooting">
+        <h2>🧯 Troubleshooting</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Sintoma</th><th>Causa provável</th><th>Solução</th></tr></thead>
+            <tbody>
+              <tr><td><code>npm install</code> falha com <code>Invalid name</code></td><td>Campo <code>name</code> do package.json contém <code>:</code> (gerado pelo AI Studio)</td><td>Renomeie para <code>"brasil-transparente-mapa-dos-impostos"</code> — não afeta o runtime.</td></tr>
+              <tr><td>IA responde <em>"não consegui processar"</em></td><td><code>GEMINI_API_KEY</code> ausente/expirada ou cota esgotada</td><td>Crie a chave no AI Studio, grave em <code>.env.local</code> e <strong>reinicie</strong> <code>npm run dev</code>.</td></tr>
+              <tr><td>Erro <code>400 API key not valid</code></td><td>Chave incorreta ou com espaços</td><td>Confira o valor exato; não use aspas no <code>.env.local</code>.</td></tr>
+              <tr><td>Porta 3000 ocupada (<code>EADDRINUSE</code>)</td><td>Outro processo na 3000</td><td><code>npm run dev -- --port 3001</code> ou encerre o processo anterior.</td></tr>
+              <tr><td>Página em branco após build</td><td> Abrir <code>dist/index.html</code> via <code>file://</code></td><td>Sirva com <code>npm run preview</code> ou <code>npx serve dist</code>.</td></tr>
+              <tr><td>Estilos quebrados / sem Tailwind</td><td>CDN bloqueado (tailwindcss.com / esm.sh)</td><td>Libere os CDNs ou migre dependências para o bundle npm.</td></tr>
+              <tr><td>Ícones ausentes (fa-…)</td><td>Falha ao carregar Font Awesome CDN</td><td>Verifique a conexão ou faça self-host dos ícones.</td></tr>
+              <tr><td>IA recusa o assunto</td><td>Prompt fora do escopo tributário</td><td>Guardrails bloqueiam temas alheios por design; reformule a pergunta.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Licença -->
+      <section class="doc-section" id="licenca">
+        <h2>📄 Licença & Créditos</h2>
+        <p>Distribuído sob a licença <strong>MIT</strong>. Os dados tributários são ilustrativos e baseados em legislação pública (EC 132/2023); não constituem aconselhamento fiscal, jurídico ou contábil.</p>
+        <ul>
+          <li><strong>Legislação:</strong> <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" target="_blank" rel="noopener">EC 132/2023</a> e <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/lc214.htm" target="_blank" rel="noopener">LC 214/2025</a>; referências de carga tributária: OCDE/IBGE.</li>
+          <li><strong>Tecnologia:</strong> React, Vite, Recharts, Tailwind CSS, Font Awesome, Google Gemini.</li>
+          <li><strong>Origem:</strong> projeto iniciado no <a href="https://aistudio.google.com" target="_blank" rel="noopener">Google AI Studio</a> e evoluído como portal independente de educação fiscal.</li>
+          <li><strong>Manutenção:</strong> comunidade do Brasil Transparente.</li>
+        </ul>
+        <footer class="doc-footer">
+          <p>© 2026 Portal Brasil Transparente · Feito com ❤️ para o cidadão brasileiro entender para onde vai o seu dinheiro.</p>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <button id="back-to-top" class="back-to-top" aria-label="Voltar ao topo" hidden>↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

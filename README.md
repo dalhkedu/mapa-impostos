@@ -60,10 +60,14 @@ mapa-impostos/
 ├── services/
 │   └── geminiService.ts     # askTaxAssistant() — chamada ao Gemini com guardrails
 ├── components/              # 18 componentes de UI (ver tabela de Funcionalidades)
-├── docs/                    # 🌐 Site estático de documentação (GitHub Pages)
-│   ├── index.html
-│   ├── styles.css
-│   └── script.js
+├── docs/                    # 🌐 Site estático publicado no GitHub Pages
+│   ├── index.html           # Catálogo interativo (grid + filtros + modal + animações)
+│   ├── catalog.css          # Estilos do catálogo (dark mode por padrão)
+│   ├── catalog.js           # Filtros, busca, expansão, impostômetro, deep-link
+│   ├── taxes.js             # Espelho estático de TAX_DATA (17 tributos)
+│   ├── documentacao.html    # Documentação deste README em site navegável
+│   ├── styles.css           # Estilos da página de documentação
+│   └── script.js            # Interações da página de documentação
 ├── index.html               # Shell Vite (Tailwind CDN + Font Awesome + import map)
 ├── vite.config.ts           # Porta 3000, alias @, injeção de GEMINI_API_KEY
 ├── metadata.json            # Metadados do Google AI Studio
@@ -195,7 +199,12 @@ Abre o modal de detalhes do IBS automaticamente ([`App.tsx:29-42`](App.tsx:29)).
 
 ## 🌐 GitHub Pages (site de documentação)
 
-O diretório [`docs/`](docs/) contém um **site estático de documentação** (HTML + CSS + JS puros, sem build) que replica este README com sidebar fixa, seções ancoradas, scroll-spy, dark mode por padrão e menu mobile.
+O diretório [`docs/`](docs/) contém o **site estático publicado no GitHub Pages** (HTML + CSS + JS puros, sem build):
+
+- **[`docs/index.html`](docs/index.html)** → 🧭 **Catálogo interativo** — grid dos 17 tributos com filtros por esfera/categoria, busca, expansão em modal com detalhes (histórico, fato gerador, destino, curiosidade), impostômetro animado, deep-link `?tax=<id>` e dark mode por padrão.
+- **[`docs/documentacao.html`](docs/documentacao.html)** → 📚 Documentação navegável que replica este README (sidebar fixa, seções ancoradas, scroll-spy).
+
+O `README.md` da raiz serve **apenas como documentação do repositório no GitHub** — ele não é publicado como página (o Pages aponta para `/docs`, onde o `index.html` é o catálogo).
 
 ### Como habilitar
 
