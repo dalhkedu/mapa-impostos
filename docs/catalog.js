@@ -1,7 +1,8 @@
 /* ============================================================
    Brasil Transparente — Catálogo Interativo (docs/index.html)
-   Grid de tributos · filtros por esfera/categoria · busca
-   expansão em modal · animações · impostômetro · deep-link ?tax=
+   Grid de tributos · filtros por esfera/categoria com contagem
+   dinâmica · busca ampliada · modal com abas (Detalhes |
+   Destinação) · animações · impostômetro · deep-link ?tax=
    ============================================================ */
 (function () {
   "use strict";
@@ -12,6 +13,12 @@
     Federal: "var(--federal)",
     Estadual: "var(--estadual)",
     Municipal: "var(--municipal)",
+  };
+
+  const SPHERE_ICON = {
+    Federal: "fa-landmark",
+    Estadual: "fa-map",
+    Municipal: "fa-city",
   };
 
   const REFORM_CLASS = {
@@ -35,7 +42,7 @@
   /* ---------- Helpers ---------- */
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) => {
-      // Entidades escritos por concatenação para evitar re-decodificação em pipelines de texto
+      // Entidades por concatenação para evitar re-decodificação em pipelines de texto
       if (c === "&") return "&" + "amp;";
       if (c === "<") return "&" + "lt;";
       if (c === ">") return "&" + "gt;";
@@ -43,26 +50,69 @@
       return "&" + "apos;";
     });
 
+  function matchesQuery(t, q) {
+    if (!q) return true;
+    const haystack = [
+      t.sigla, t.nome_completo, t.categoria, t.esfera,
+      t.descricao, t.base_legal, t.aliquotas, t.fato_gerador,
+      t.contribuinte,
+      ...(t.destinacao || []).map((d) => d.label + " " + (d.note || "")),
+    ]
+      .join(" ")
+      .toLowerCase();
+    return haystack.includes(q);
+  }
+
   function filtered() {
     const q = state.query.trim().toLowerCase();
     return TAXES.filter((t) => {
-      const okSphere = state.sphere === "Todas" || t.sphere === state.sphere;
-      const okCat = state.category === "Todas" || t.category === state.category;
-      const okQ =
-        !q ||
-        [t.acronym, t.name, t.description, t.category, t.sphere, ...(t.destination || [])]
-          .join(" ")
-          .toLowerCase()
-          .includes(q);
-      return okSphere && okCat && okQ;
+      const okSphere = state.sphere === "Todas" || t.esfera === state.sphere;
+      const okCat = state.category === "Todas" || t.categoria === state.category;
+      return okSphere && okCat && matchesQuery(t, q);
+    });
+  }
+
+  /* ---------- Contagem dinâmica dos chips ---------- */
+  function updateCounts() {
+    const q = state.query.trim().toLowerCase();
+    // Chips de esfera: respeitam categoria + busca
+    document.querySelectorAll("[data-filter='sphere']").forEach((btn) => {
+      const v = btn.dataset.value;
+      const count =
+        v === "Todas"
+          ? TAXES.filter((t) => (state.category === "Todas" || t.categoria === state.category) && matchesQuery(t, q)).length
+          : TAXES.filter((t) => t.esfera === v && (state.category === "Todas" || t.categoria === state.category) && matchesQuery(t, q)).length;
+      const el = btn.querySelector(".count");
+      if (el) el.textContent = count;
+    });
+    // Chips de categoria: respeitam esfera + busca
+    document.querySelectorAll("[data-filter='category']").forEach((btn) => {
+      const v = btn.dataset.value;
+      const count =
+        v === "Todas"
+          ? TAXES.filter((t) => (state.sphere === "Todas" || t.esfera === state.sphere) && matchesQuery(t, q)).length
+          : TAXES.filter((t) => t.categoria === v && (state.sphere === "Todas" || t.esfera === state.sphere) && matchesQuery(t, q)).length;
+      let el = btn.querySelector(".count");
+      if (!el) {
+        el = document.createElement("span");
+        el.className = "count";
+        btn.appendChild(document.createTextNode(" "));
+        btn.appendChild(el);
+      }
+      el.textContent = count;
     });
   }
 
   /* ---------- Render do grid ---------- */
   function render() {
     const list = filtered();
+    updateCounts();
+
     resultsInfo.innerHTML =
       `Exibindo <strong>${list.length}</strong> de <strong>${TAXES.length}</strong> tributos` +
+      ` · <strong>${TAXES.filter((t) => t.esfera === "Federal").length}</strong> federais,` +
+      ` <strong>${TAXES.filter((t) => t.esfera === "Estadual").length}</strong> estaduais,` +
+      ` <strong>${TAXES.filter((t) => t.esfera === "Municipal").length}</strong> municipais` +
       (state.sphere !== "Todas" ? ` · esfera <strong>${esc(state.sphere)}</strong>` : "") +
       (state.category !== "Todas" ? ` · categoria <strong>${esc(state.category)}</strong>` : "");
 
@@ -77,19 +127,19 @@
       .map(
         (t, i) => `
         <button class="tax-card" data-id="${esc(t.id)}"
-                style="--sphere-color:${SPHERE_COLOR[t.sphere] || "var(--accent)"}; animation-delay:${Math.min(i * 45, 500)}ms"
+                style="--sphere-color:${SPHERE_COLOR[t.esfera] || "var(--accent)"}; animation-delay:${Math.min(i * 40, 480)}ms"
                 aria-haspopup="dialog">
           <div class="card-top">
-            <span class="card-icon"><i class="fa-solid ${esc(t.icon)}"></i></span>
+            <span class="card-icon"><i class="fa-solid ${esc(t.icone)}"></i></span>
             <span>
-              <span class="card-acronym">${esc(t.acronym)}</span>
-              <span class="card-name">${esc(t.name)}</span>
+              <span class="card-acronym">${esc(t.sigla)}</span>
+              <span class="card-name">${esc(t.nome_completo)}</span>
             </span>
           </div>
           <div class="card-tags">
-            <span class="tag sphere">${esc(t.sphere)}</span>
-            <span class="tag">${esc(t.category)}</span>
-            <span class="tag ${REFORM_CLASS[t.reformStatus] || ""}">${esc(t.reformStatus)}</span>
+            <span class="tag sphere"><i class="fa-solid ${SPHERE_ICON[t.esfera] || "fa-circle"}"></i> ${esc(t.esfera)}</span>
+            <span class="tag">${esc(t.categoria)}</span>
+            <span class="tag ${REFORM_CLASS[t.status_reforma] || ""}">${esc(t.status_reforma)}</span>
           </div>
           <span class="card-expand-hint">Ver detalhes <i class="fa-solid fa-arrow-right"></i></span>
         </button>`
@@ -97,52 +147,112 @@
       .join("");
   }
 
-  /* ---------- Modal (expansão) ---------- */
+  /* ---------- Modal com abas (Detalhes | Destinação) ---------- */
+  function destPane(t) {
+    const items = (t.destinacao || [])
+      .map(
+        (d) => `
+        <div class="dest-item">
+          <span class="dest-icon"><i class="fa-solid ${esc(d.icon || "fa-circle-dot")}"></i></span>
+          <div class="dest-text">
+            <div class="dest-head">
+              <strong>${esc(d.label)}</strong>
+              <span class="dest-pct">${esc(d.pct)}</span>
+            </div>
+            ${d.note ? `<p class="dest-note">${esc(d.note)}</p>` : ""}
+          </div>
+        </div>`
+      )
+      .join("");
+    return `
+      <div class="dest-summary">
+        <i class="fa-solid ${SPHERE_ICON[t.esfera] || "fa-circle"}"></i>
+        Arrecadação ${esc(t.esfera)} — ${esc(t.sigla)}
+      </div>
+      ${items || `<p class="dest-note">Sem vinculações legais mapeadas.</p>`}`;
+  }
+
+  function detailsPane(t) {
+    return `
+      <div>
+        <h4>Sobre o tributo</h4>
+        <p>${esc(t.descricao)}</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag sphere"><i class="fa-solid ${SPHERE_ICON[t.esfera] || "fa-circle"}"></i> Esfera ${esc(t.esfera)}</span>
+        <span class="tag">${esc(t.categoria)}</span>
+        <span class="tag ${REFORM_CLASS[t.status_reforma] || ""}">Reforma: ${esc(t.status_reforma)}</span>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <h4><i class="fa-solid fa-scale-balanced"></i> Base legal</h4>
+          <p>${esc(t.base_legal)}</p>
+        </div>
+        <div class="fact">
+          <h4><i class="fa-solid fa-percent"></i> Alíquotas</h4>
+          <p>${esc(t.aliquotas)}</p>
+        </div>
+        <div class="fact">
+          <h4><i class="fa-solid fa-bolt"></i> Fato gerador</h4>
+          <p>${esc(t.fato_gerador)}</p>
+        </div>
+        <div class="fact">
+          <h4><i class="fa-solid fa-user-check"></i> Contribuinte</h4>
+          <p>${esc(t.contribuinte)}</p>
+        </div>
+        <div class="fact">
+          <h4><i class="fa-solid fa-calendar-days"></i> Recolhimento</h4>
+          <p>${esc(t.periodicidade)}</p>
+        </div>
+        <div class="fact">
+          <h4><i class="fa-solid fa-clock-rotate-left"></i> Histórico</h4>
+          <p>${esc(t.historico)}</p>
+          <p class="sub">Responsável: ${esc(t.criador)}</p>
+        </div>
+      </div>
+      ${t.curiosidade ? `
+      <div class="curiosity">
+        <div class="title"><i class="fa-solid fa-lightbulb"></i> Você sabia?</div>
+        <p>"${esc(t.curiosidade)}"</p>
+      </div>` : ""}`;
+  }
+
   function openTax(id) {
     const t = TAXES.find((x) => x.id === id);
     if (!t) return;
-    const color = SPHERE_COLOR[t.sphere] || "var(--accent)";
+    const color = SPHERE_COLOR[t.esfera] || "var(--accent)";
     modal.style.setProperty("--sphere-color", color);
     modal.querySelector(".modal-inner").innerHTML = `
       <div class="modal-head">
-        <span class="card-icon"><i class="fa-solid ${esc(t.icon)}"></i></span>
+        <span class="card-icon"><i class="fa-solid ${esc(t.icone)}"></i></span>
         <div>
-          <h3>${esc(t.acronym)}</h3>
-          <p>${esc(t.name)}</p>
+          <h3>${esc(t.sigla)}</h3>
+          <p>${esc(t.nome_completo)}</p>
         </div>
-        <button class="modal-close" id="modal-close" aria-label="Fechar detalhes">&times;</button>
+        <button class="modal-close" id="modal-close" aria-label="Fechar detalhes">×</button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button class="mtab active" role="tab" aria-selected="true" data-tab="detalhes">📋 Detalhes</button>
+        <button class="mtab" role="tab" aria-selected="false" data-tab="destinacao">🎯 Destinação</button>
       </div>
       <div class="modal-body">
-        <div>
-          <h4>Sobre o tributo</h4>
-          <p>${esc(t.description)}</p>
-        </div>
-        <div class="card-tags">
-          <span class="tag sphere">Esfera ${esc(t.sphere)}</span>
-          <span class="tag">${esc(t.category)}</span>
-          <span class="tag ${REFORM_CLASS[t.reformStatus] || ""}">Reforma: ${esc(t.reformStatus)}</span>
-        </div>
-        <div>
-          <h4>Histórico & criação</h4>
-          <p>${esc(t.history)}</p>
-          <p class="sub">Responsável: ${esc(t.creator)}</p>
-        </div>
-        <div>
-          <h4>Fato gerador</h4>
-          <p>${esc(t.event)}</p>
-        </div>
-        <div>
-          <h4>Para onde vai o dinheiro?</h4>
-          <div class="dest-list">
-            ${t.destination.map((d) => `<span class="tag">${esc(d)}</span>`).join("")}
-          </div>
-        </div>
-        ${t.curiosity ? `
-        <div class="curiosity">
-          <div class="title"><i class="fa-solid fa-lightbulb"></i> Você sabia?</div>
-          <p>"${esc(t.curiosity)}"</p>
-        </div>` : ""}
+        <div class="tab-pane" id="tab-detalhes">${detailsPane(t)}</div>
+        <div class="tab-pane hidden" id="tab-destinacao">${destPane(t)}</div>
       </div>`;
+
+    modal.querySelectorAll(".mtab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        modal.querySelectorAll(".mtab").forEach((b) => {
+          const on = b === tab;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", String(on));
+        });
+        const isDest = tab.dataset.tab === "destinacao";
+        modal.querySelector("#tab-detalhes").classList.toggle("hidden", isDest);
+        modal.querySelector("#tab-destinacao").classList.toggle("hidden", !isDest);
+      });
+    });
+
     backdrop.classList.add("open");
     backdrop.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -182,14 +292,6 @@
     });
   });
 
-  /* Contadores nos chips de esfera */
-  document.querySelectorAll("[data-filter='sphere']").forEach((btn) => {
-    const v = btn.dataset.value;
-    const n = v === "Todas" ? TAXES.length : TAXES.filter((t) => t.sphere === v).length;
-    const c = btn.querySelector(".count");
-    if (c) c.textContent = n;
-  });
-
   /* ---------- Busca ---------- */
   const search = document.getElementById("tax-search");
   let searchTimer;
@@ -201,9 +303,9 @@
     }, 160);
   });
 
-  /* ---------- Impostômetro (simulado, educativo) ---------- */
+  /* ---------- Impostômetro (simulado, soma das 3 esferas) ---------- */
   const impEl = document.getElementById("impostometro-value");
-  const BASE_PER_SEC = 101471; // estimativa ilustrativa (arrecadação/segundo)
+  const BASE_PER_SEC = 101471; // estimativa ilustrativa da arrecadação nacional (Federal + Estadual + Municipal)
   const start = new Date();
   start.setHours(0, 0, 0, 0);
   let value = 8767123287 + ((Date.now() - start.getTime()) / 1000) * BASE_PER_SEC;

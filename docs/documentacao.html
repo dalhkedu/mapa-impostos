@@ -33,6 +33,7 @@
       <a href="#instalacao" class="nav-link">🚀 Instalação</a>
       <a href="#configuracao" class="nav-link">🔐 Configuração</a>
       <a href="#uso" class="nav-link">📖 Uso Prático</a>
+      <a href="#reparticao" class="nav-link">🧾 Repartição de Receitas</a>
       <a href="#github-pages" class="nav-link">🌐 GitHub Pages</a>
       <a href="#contribuicao" class="nav-link">🤝 Contribuição</a>
       <a href="#troubleshooting" class="nav-link">🧯 Troubleshooting</a>
@@ -84,7 +85,7 @@
           <strong>⚠️ Aviso:</strong> os valores e contadores exibidos são <em>ilustrativos/educativos</em>, calculados a partir de estimativas públicas de arrecadação. Este portal não é uma ferramenta oficial do governo.
         </div>
         <div class="cards">
-          <div class="card"><span class="card-num">17</span><span class="card-label">tributos catalogados</span></div>
+          <div class="card"><span class="card-num">24</span><span class="card-label">tributos no catálogo (12 F · 6 E · 6 M)</span></div>
           <div class="card"><span class="card-num">3</span><span class="card-label">esferas federativas</span></div>
           <div class="card"><span class="card-num">4</span><span class="card-label">categorias de análise</span></div>
           <div class="card"><span class="card-num">18</span><span class="card-label">componentes de UI</span></div>
@@ -98,7 +99,7 @@
           <table>
             <thead><tr><th>Módulo</th><th>Componente</th><th>Descrição</th></tr></thead>
             <tbody>
-              <tr><td>🧭 Mapa de Impostos 2026</td><td><code>TaxExplorer</code> + <code>SphereTabs</code></td><td>Catálogo com <strong>17 tributos</strong> (IRPF, CBS, IBS, IPVA, IPTU…) filtráveis por esfera e categoria, com modal de detalhes, histórico, fato gerador e destino.</td></tr>
+              <tr><td>🧭 Mapa de Impostos 2026</td><td><code>TaxExplorer</code> + <code>SphereTabs</code></td><td>Catálogo com <strong>17 tributos</strong> no app React e <strong>24</strong> no catálogo estático (12 federais, 6 estaduais, 6 municipais — ICMS, TFE, TFA, ISSQN-fixo, TLP, TML…), filtráveis por esfera/categoria, com base legal por artigo, alíquotas, contribuinte, periodicidade e aba de <strong>destinação</strong>.</td></tr>
               <tr><td>⚡ Impostômetro</td><td><code>Impostometro</code></td><td>Contador de arrecadação nacional em tempo real (~R$ 101 mil/segundo simulados).</td></tr>
               <tr><td>🔄 IVA Dual</td><td><code>ReformSection</code></td><td>Explicação da reforma: CBS (federal), IBS (estadual/municipal) e Imposto Seletivo, com status de cada tributo.</td></tr>
               <tr><td>🧾 Simulador de Preço</td><td><code>Simulator</code></td><td>Decompõe o preço final em tributos e custo real — "O que compõe o preço?".</td></tr>
@@ -325,6 +326,26 @@ git push origin main</code></pre>
               <tr><td>IA recusa o assunto</td><td>Prompt fora do escopo tributário</td><td>Guardrails bloqueiam temas alheios por design; reformule a pergunta.</td></tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <!-- Repartição de Receitas -->
+      <section class="doc-section" id="reparticao">
+        <h2>🧾 Repartição de Receitas (CF, arts. 155, 156 e 158)</h2>
+        <p>O catálogo em <code>index.html</code> reflete o regime constitucional de partilha tributária — quem arrecada e com quem divide o produto:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Artigo</th><th>Competência</th><th>Repartição obrigatória</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Art. 155</strong></td><td>Estados/DF: ITCMD (I), ICMS (II), IPVA (III)</td><td>50% do IPVA ao município de registro (art. 158, III); 25% do ICMS transferido aos municípios — 75% por valor adicionado, 25% por exportações (art. 158, IV).</td></tr>
+              <tr><td><strong>Art. 156</strong></td><td>Municípios: IPTU (I), ITBI (II), ISS (III)</td><td>Base do FUNDEB: 20% do produto desses impostos (ADCT, art. 60 / EC 108/2020) + pisos de educação (25%, art. 212) e saúde (15%, EC 29/2000).</td></tr>
+              <tr><td><strong>Art. 158</strong></td><td>Participação dos Municípios</td><td>50% do ITR (100% se fiscalizar), 50% do IPVA, 25% do ICMS e cotas do FPM.</td></tr>
+              <tr><td><strong>Art. 159</strong></td><td>Fundos de participação</td><td>FPE: 48% do IR+IPI; FPM: 22,5% do IR+IPI; 2,5% a programas Norte/Nordeste/Centro-Oeste.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout info">
+          🔎 Cada tributo em <code>taxes.js</code> traz o campo <code>destinacao</code> com percentuais aproximados e a vinculação legal (FUNDEB, SUS, fundos de saúde/educação/segurança/meio ambiente/cultura, previdência, saneamento e mobilidade) — visível na aba <strong>🎯 Destinação</strong> do modal.
         </div>
       </section>
 

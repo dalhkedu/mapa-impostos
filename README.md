@@ -23,7 +23,7 @@ A cidadania fiscal no Brasil esbarra na complexidade: são dezenas de tributos f
 
 | Módulo | Componente | Descrição |
 | :--- | :--- | :--- |
-| 🧭 **Mapa de Impostos 2026** | [`TaxExplorer.tsx`](components/TaxExplorer.tsx) + [`SphereTabs.tsx`](components/SphereTabs.tsx) | Catálogo com **17 tributos** (IRPF, CBS, IBS, IPVA, IPTU, ICMS→IBS, etc.) filtráveis por **esfera** (Federal/Estadual/Municipal) e **categoria** (Consumo/Renda/Patrimônio/Trabalho), com modal de detalhes, histórico, fato gerador e destino da arrecadação. |
+| 🧭 **Mapa de Impostos 2026** | [`TaxExplorer.tsx`](components/TaxExplorer.tsx) + [`SphereTabs.tsx`](components/SphereTabs.tsx) | Catálogo com **17 tributos** (IRPF, CBS, IBS, IPVA, IPTU, ICMS→IBS, etc.) filtráveis por **esfera** (Federal/Estadual/Municipal) e **categoria** (Consumo/Renda/Patrimônio/Trabalho), com modal de detalhes, histórico, fato gerador e destino da arrecadação. No site estático ([`docs/`](docs/index.html)), a cobertura é ampliada para **24 tributos (12 federais · 6 estaduais · 6 municipais)** com base legal por artigo, faixas de alíquota, contribuinte, periodicidade e **aba de destinação** com percentuais e vinculações legais. |
 | ⚡ **Impostômetro** | [`Impostometro.tsx`](components/Impostometro.tsx) | Contador de arrecadação nacional em tempo real (incremento simulado ~R$ 101 mil/segundo). |
 | 🔄 **Entenda o IVA Dual** | [`ReformSection.tsx`](components/ReformSection.tsx) | Explicação da reforma: CBS (federal), IBS (estadual/municipal) e Imposto Seletivo, com status de cada tributo (`Será Extinto`, `Fundido`, `Permanece`, `Novo`). |
 | 🧾 **Simulador de Preço** | [`Simulator.tsx`](components/Simulator.tsx) | Compositor "O que compõe o preço?" — decompõe o preço final em tributos e custo real. |
@@ -40,7 +40,22 @@ A cidadania fiscal no Brasil esbarra na complexidade: são dezenas de tributos f
 
 ### Deep-linking
 
-A rota `?tax=<id>` (ex.: [`/?tax=cbs`](http://localhost:3000/?tax=cbs)) abre automaticamente o modal do tributo correspondente e rola até a seção `#transparencia` — ver [`App.tsx:29-42`](App.tsx:29).
+A rota `?tax=<id>` (ex.: [`/?tax=cbs`](http://localhost:3000/?tax=cbs)) abre automaticamente o modal do tributo correspondente e rola até a seção `#transparencia` — ver [`App.tsx:29-42`](App.tsx:29). O mesmo padrão vale para o catálogo estático: [`/?tax=icms`](https://dalhkedu.github.io/mapa-impostos/?tax=icms).
+
+---
+
+## 🧾 Repartição de Receitas (CF, arts. 155, 156 e 158)
+
+O catálogo reflete o **regime constitucional de partilha tributária**, que define quem arrecada e com quem o produto divide:
+
+| Artigo | Competência | Repartição obrigatória |
+| :--- | :--- | :--- |
+| **Art. 155** | **Estados/DF**: ITCMD (I), ICMS (II), IPVA (III) | **50% do IPVA** vai ao município de registro (art. 158, III); **25% do ICMS** é transferido aos municípios — 75% por valor adicionado e 25% proporcional às exportações (art. 158, IV). |
+| **Art. 156** | **Municípios**: IPTU (I), ITBI (II), ISS (III) | Não vinculados em regra, mas compõem a **base do FUNDEB**: 20% do produto de IPTU, ITBI e ISS (ADCT, art. 60, EC 108/2020), além dos pisos de aplicação em educação (25%, art. 212) e saúde (15%, EC 29/2000). |
+| **Art. 158** | Participação dos **Municípios** | 50% do ITR sobre imóveis ali situados (100% se fiscalizarem); 50% do IPVA; 25% do ICMS; cota do FPM — **22,5% do IR+IPI** (art. 159, II). |
+| **Art. 159** | Fundos de participação | **FPE**: 48% do IR+IPI a Estados/DF; **FPM**: 22,5% a Municípios; 2,5% a programas de financiamento Norte/Nordeste/Centro-Oeste. |
+
+> 🔎 Cada tributo em [`docs/taxes.js`](docs/taxes.js) traz o campo **`destinacao`** com percentuais aproximados e a vinculação legal correspondente (FUNDEB, SUS, fundos estaduais/municipais de saúde, educação, segurança, meio ambiente, cultura, previdência, saneamento e mobilidade).
 
 ---
 
@@ -64,7 +79,9 @@ mapa-impostos/
 │   ├── index.html           # Catálogo interativo (grid + filtros + modal + animações)
 │   ├── catalog.css          # Estilos do catálogo (dark mode por padrão)
 │   ├── catalog.js           # Filtros, busca, expansão, impostômetro, deep-link
-│   ├── taxes.js             # Espelho estático de TAX_DATA (17 tributos)
+│   ├── taxes.js             # Espelho ampliado de TAX_DATA: 24 tributos com
+│   │                        # base legal, alíquotas, contribuinte, periodicidade
+│   │                        # e destinação (vinculações legais)
 │   ├── documentacao.html    # Documentação deste README em site navegável
 │   ├── styles.css           # Estilos da página de documentação
 │   └── script.js            # Interações da página de documentação
